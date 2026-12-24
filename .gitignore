@@ -43,3 +43,6 @@ logs/
 
 # HF Spaces will regenerate these
 data/metrics/
+
+/data/*
+!/data/sample/

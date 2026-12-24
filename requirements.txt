@@ -1,29 +1,17 @@
-# Core dependencies - install first
 numpy==1.26.4
-
-# NLP and ML - Use spacy 3.7.x for numpy 1.26.4 compatibility
-spacy==3.7.6
-https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
-sentence-transformers
-faiss-cpu
-
-# Web frameworks
-streamlit
-fastapi
-uvicorn[standard]
-
-# Data processing
-pandas
-PyYAML
-beautifulsoup4
-feedparser
-requests
-
-# OpenAI and config
-openai
-python-dotenv
-pydantic
-pydantic-settings
-
-# Testing (local only, not installed in Docker)
-# pytest
+sentence-transformers==5.7.0
+faiss-cpu==1.16.1
+streamlit==1.69.0
+pandas==3.0.6
+PyYAML==6.0.5
+beautifulsoup4==4.15.0
+feedparser==6.0.14
+requests==2.34.2
+openai==3.76.1
+python-dotenv==1.2.4
+pydantic==2.14.4
+pydantic-settings==2.16.4
+transformers==4.57.6
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu; platform_system == "Linux" and platform_machine == "x86_64"
+torch==2.8.0; platform_system != "Linux" or platform_machine != "x86_64"

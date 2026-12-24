@@ -65,6 +65,13 @@ except Exception:
             return text.strip()
 
 from config import SETTINGS
+from app.limits import reserve
+
+if os.getenv("SAMPLE_DEMO") == "1":
+    from app.sample import render
+    render(st, reserve, time.time())
+    st.stop()
+
 
 try:
     from app.utils.auto_train import maybe_auto_train
@@ -475,7 +482,7 @@ Answer:"""
             ],
         )
     except Exception as exc:
-        logging.exception("Synthesis error: %s", exc)
+        logging.error("Synthesis failed (%s)", type(exc).__name__)
         show_grace_message()
         return None
 
@@ -843,23 +850,7 @@ def process_input(user_input_raw: str) -> None:
             """)
         st.stop()
 
-    # Initialize rate limiting session state
-    if "request_history" not in st.session_state:
-        st.session_state.request_history = []
-
-    # Rate limiting: Allow 10 requests per minute
     current_time = time.time()
-    minute_ago = current_time - 60
-
-    # Clean up old requests
-    st.session_state.request_history = [
-        t for t in st.session_state.request_history if t > minute_ago
-    ]
-
-    # Check rate limit
-    if len(st.session_state.request_history) >= 10:
-        st.error("You've reached the question limit. Please wait a moment before asking another question.")
-        st.stop()
 
     # Prevent duplicate submissions
     if "last_question" not in st.session_state:
@@ -875,6 +866,11 @@ def process_input(user_input_raw: str) -> None:
         st.warning("Please wait a moment before submitting another question.")
         st.stop()
 
+    refusal = reserve(st.session_state, current_time)
+    if refusal:
+        st.warning(refusal)
+        st.stop()
+
     # Apply PII redaction to user input before processing
     try:
         sanitized_input = sanitize_text(user_input)
@@ -887,7 +883,6 @@ def process_input(user_input_raw: str) -> None:
 
     st.session_state.last_submission_time = current_time
     st.session_state.last_question = user_input
-    st.session_state.request_history.append(current_time)
 
     try:
         assistant_message = handle_question(sanitized_input)
@@ -938,7 +933,6 @@ def run_chat_interface() -> None:
         )
         if user_input:
             process_input(user_input)
-            st.session_state.pop("user_input", None)
             st.rerun()
 
 

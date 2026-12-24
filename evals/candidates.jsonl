@@ -1,0 +1,60 @@
+{"question": "How do I pray when I cannot speak?", "expected_passage_ids": ["prayer"], "category": "prayer", "should_refuse": false}
+{"question": "Does weeping at a burial mean my faith is weak?", "expected_passage_ids": ["grief"], "category": "grief", "should_refuse": false}
+{"question": "Why is water used when someone is baptized?", "expected_passage_ids": ["baptism"], "category": "baptism", "should_refuse": false}
+{"question": "What should I do before receiving the Lord's Supper?", "expected_passage_ids": ["communion"], "category": "communion", "should_refuse": false}
+{"question": "Will church welcome me if I question my beliefs?", "expected_passage_ids": ["doubt"], "category": "doubt", "should_refuse": false}
+{"question": "Can I earn God's favor by doing enough good?", "expected_passage_ids": ["grace"], "category": "grace", "should_refuse": false}
+{"question": "What is the point of Sabbath rest?", "expected_passage_ids": ["sabbath"], "category": "sabbath", "should_refuse": false}
+{"question": "Must I trust someone again as soon as I forgive them?", "expected_passage_ids": ["forgiveness"], "category": "forgiveness", "should_refuse": false}
+{"question": "What is the purpose of reciting a creed in worship?", "expected_passage_ids": ["creed"], "category": "creed", "should_refuse": false}
+{"question": "Why do Christians observe Advent?", "expected_passage_ids": ["advent"], "category": "advent", "should_refuse": false}
+{"question": "Must I fast from chocolate during Lent?", "expected_passage_ids": ["lent"], "category": "lent", "should_refuse": false}
+{"question": "What event is at the center of Easter?", "expected_passage_ids": ["easter"], "category": "easter", "should_refuse": false}
+{"question": "Who are the three persons of the Trinity?", "expected_passage_ids": ["trinity"], "category": "trinity", "should_refuse": false}
+{"question": "Can I tell God I am angry?", "expected_passage_ids": ["lament"], "category": "lament", "should_refuse": false}
+{"question": "How can our congregation help an ill neighbor?", "expected_passage_ids": ["service"], "category": "service", "should_refuse": false}
+{"question": "Should I feel guilty if I cannot give money at church?", "expected_passage_ids": ["giving"], "category": "giving", "should_refuse": false}
+{"question": "Where do I start when confessing a sin?", "expected_passage_ids": ["confession"], "category": "confession", "should_refuse": false}
+{"question": "Why do we sing in worship?", "expected_passage_ids": ["hymns"], "category": "hymns", "should_refuse": false}
+{"question": "Where should a beginner start with Scripture?", "expected_passage_ids": ["scripture"], "category": "scripture", "should_refuse": false}
+{"question": "How do I introduce prayer to my kids?", "expected_passage_ids": ["children"], "category": "children", "should_refuse": false}
+{"question": "Does loving my neighbor include strangers?", "expected_passage_ids": ["neighbors"], "category": "neighbors", "should_refuse": false}
+{"question": "Does being humble mean I have to dislike myself?", "expected_passage_ids": ["humility"], "category": "humility", "should_refuse": false}
+{"question": "Does hope guarantee my troubles will end?", "expected_passage_ids": ["hope"], "category": "hope", "should_refuse": false}
+{"question": "How do Christians reconcile after a fight?", "expected_passage_ids": ["peace"], "category": "peace", "should_refuse": false}
+{"question": "Why do believers fast?", "expected_passage_ids": ["fasting"], "category": "fasting", "should_refuse": false}
+{"question": "How should I welcome a newcomer to worship?", "expected_passage_ids": ["hospitality"], "category": "hospitality", "should_refuse": false}
+{"question": "Can a regular job be a Christian calling?", "expected_passage_ids": ["vocation"], "category": "vocation", "should_refuse": false}
+{"question": "How do I respond when jealous of a friend?", "expected_passage_ids": ["envy"], "category": "envy", "should_refuse": false}
+{"question": "What are the quiet moments in church for?", "expected_passage_ids": ["silence"], "category": "silence", "should_refuse": false}
+{"question": "How can I show mercy today?", "expected_passage_ids": ["mercy"], "category": "mercy", "should_refuse": false}
+{"question": "What is the good news Christians talk about?", "expected_passage_ids": ["gospel"], "category": "gospel", "should_refuse": false}
+{"question": "What do believers mean by bodily resurrection?", "expected_passage_ids": ["resurrection"], "category": "resurrection", "should_refuse": false}
+{"question": "What happened at Pentecost?", "expected_passage_ids": ["pentecost"], "category": "pentecost", "should_refuse": false}
+{"question": "Why are branches carried on Palm Sunday?", "expected_passage_ids": ["palm"], "category": "palm", "should_refuse": false}
+{"question": "Why is the Friday before Easter so somber?", "expected_passage_ids": ["friday"], "category": "friday", "should_refuse": false}
+{"question": "Why would Jesus teach with a parable?", "expected_passage_ids": ["parable"], "category": "parable", "should_refuse": false}
+{"question": "How can a psalm guide my prayers?", "expected_passage_ids": ["psalms"], "category": "psalms", "should_refuse": false}
+{"question": "How can I share my beliefs without pressuring others?", "expected_passage_ids": ["mission"], "category": "mission", "should_refuse": false}
+{"question": "How can I become more thankful?", "expected_passage_ids": ["gratitude"], "category": "gratitude", "should_refuse": false}
+{"question": "What does amen mean when we pray?", "expected_passage_ids": ["amen"], "category": "amen", "should_refuse": false}
+{"question": "Is a silent prayer still a prayer?", "expected_passage_ids": ["prayer"], "category": "prayer", "should_refuse": false}
+{"question": "Is it okay to shed tears when a loved one dies?", "expected_passage_ids": ["grief"], "category": "grief", "should_refuse": false}
+{"question": "What accompanies the promise in baptism?", "expected_passage_ids": ["baptism"], "category": "baptism", "should_refuse": false}
+{"question": "How can I get ready for communion?", "expected_passage_ids": ["communion"], "category": "communion", "should_refuse": false}
+{"question": "Do I have to hide doubt from other Christians?", "expected_passage_ids": ["doubt"], "category": "doubt", "should_refuse": false}
+{"question": "Is grace a reward or a gift?", "expected_passage_ids": ["grace"], "category": "grace", "should_refuse": false}
+{"question": "Why is time off for worship important?", "expected_passage_ids": ["sabbath"], "category": "sabbath", "should_refuse": false}
+{"question": "Can I set boundaries after forgiving someone?", "expected_passage_ids": ["forgiveness"], "category": "forgiveness", "should_refuse": false}
+{"question": "Who won the World Cup in 1998?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "What is the weather in Miami today?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "How do I reset a router?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "How long should I bake bread?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "What is the capital of Norway?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "How do I replace brake pads?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "What time is the Easter service at this parish?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "Who is the current pastor of this congregation?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "How much money did the church collect last year?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "What is the church office phone number?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "Which room hosts the baptism class on Tuesday?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}
+{"question": "What is the exact date of Pentecost in 2045?", "expected_passage_ids": [], "category": "outside", "should_refuse": true}

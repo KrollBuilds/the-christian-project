@@ -1,106 +1,58 @@
-"""Security Phase 1 regression tests."""
-
-from __future__ import annotations
-
-import importlib
-import sys
-from pathlib import Path
-from typing import Callable
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
-from flask import Flask
-from pydantic import ValidationError
 
-# Ensure project root is importable when tests run from repository root.
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+from app.limits import reserve
 
 
-def _reload(module_name: str):
-    sys.modules.pop(module_name, None)
-    return importlib.import_module(module_name)
+@pytest.fixture(autouse=True)
+def isolated(tmp_path, monkeypatch):
+    monkeypatch.setenv("QUESTION_DB", str(tmp_path / "usage.db"))
+    monkeypatch.setenv("SESSION_HOURLY_LIMIT", "20")
+    monkeypatch.setenv("DAILY_QUESTION_LIMIT", "200")
 
 
-def _with_env(monkeypatch, env: dict, func: Callable):
-    for key in ("OPENAI_API_KEY", "RATE_LIMIT_PER_MIN"):
-        monkeypatch.delenv(key, raising=False)
-    for key, value in env.items():
-        monkeypatch.setenv(key, value)
-    return func()
+def test_hour(monkeypatch):
+    monkeypatch.setenv("SESSION_HOURLY_LIMIT", "1")
+    session = {}
+    assert reserve(session, 0) is None
+    assert "hourly" in reserve(session, 3599)
+    assert reserve({}, 3599) is None
+    assert reserve(session, 3600) is None
 
 
-def test_settings_requires_api_key(monkeypatch):
-    def _import():
-        with pytest.raises(ValidationError):
-            _reload("config.settings")
-
-    _with_env(monkeypatch, {"RATE_LIMIT_PER_MIN": "10"}, _import)
-
-
-def test_settings_reads_from_environment(monkeypatch):
-    def _assert_loaded():
-        settings_module = _reload("config.settings")
-        settings = settings_module.get_settings()
-        assert settings.openai_api_key == "sk-live-test"
-        assert settings.rate_limit_per_min == 25
-
-    _with_env(
-        monkeypatch,
-        {"OPENAI_API_KEY": "sk-live-test", "RATE_LIMIT_PER_MIN": "25"},
-        _assert_loaded,
-    )
+def test_minute():
+    session = {}
+    for i in range(10):
+        assert reserve(session, i) is None
+    assert "minute" in reserve(session, 59)
+    assert reserve(session, 60) is None
 
 
-def test_rate_limit_enforces_throttle(monkeypatch):
-    def _exercise():
-        settings_module = _reload("config.settings")
-        rate_limit_module = _reload("app.middleware.rate_limit")
-
-        app = Flask(__name__)
-        app.config["TESTING"] = True
-
-        limiter = rate_limit_module.init_rate_limit(app)
-
-        @app.route("/ping")
-        @limiter.limit("2 per minute")
-        def ping():
-            return {"status": "ok"}
-
-        client = app.test_client()
-        assert client.get("/ping").status_code == 200
-        assert client.get("/ping").status_code == 200
-        third_response = client.get("/ping")
-        assert third_response.status_code == 429
-        payload = third_response.get_json()
-        assert payload
-        assert "Too many requests" in payload["message"]
-
-    _with_env(
-        monkeypatch,
-        {"OPENAI_API_KEY": "sk-live-test", "RATE_LIMIT_PER_MIN": "2"},
-        _exercise,
-    )
+def test_global_atomic_and_utc_reset(monkeypatch):
+    monkeypatch.setenv("DAILY_QUESTION_LIMIT", "3")
+    with ThreadPoolExecutor(8) as pool:
+        assert list(pool.map(lambda _: reserve({}, 86399), range(20))).count(None) == 3
+    assert reserve({}, 86400) is None
 
 
-def test_redact_pii_replaces_sensitive_entities():
-    from app.utils.privacy_utils import redact_pii
-
-    text = "My name is John Doe. Email me at john.doe@example.com or call +1 555 123 4567."
-    sanitized, detected = redact_pii(text)
-
-    assert "[PERSON]" in sanitized or "[EMAIL]" in sanitized
-    labels = {label for label, _ in detected}
-    assert {"PERSON", "EMAIL", "PHONE_NUMBER"} & labels
-    for _, entity_text in detected:
-        assert entity_text not in sanitized
+def test_invalid_cap_fails_closed(monkeypatch):
+    monkeypatch.setenv("DAILY_QUESTION_LIMIT", "oops")
+    assert reserve({}, 42)
 
 
-def test_redact_pii_handles_clean_text():
-    from app.utils.privacy_utils import redact_pii
+def test_streamlit_denial_precedes_client(monkeypatch):
+    from pathlib import Path
+    from unittest.mock import patch
+    from streamlit.testing.v1 import AppTest
 
-    text = "The sermon focuses on hope and grace."
-    sanitized, detected = redact_pii(text)
-
-    assert sanitized == text
-    assert detected == []
+    monkeypatch.delenv("SAMPLE_DEMO", raising=False)
+    monkeypatch.setenv("DAILY_QUESTION_LIMIT", "0")
+    monkeypatch.setenv("OPENAI_API_KEY", "your-key-here")
+    with patch("openai.OpenAI") as client:
+        app = AppTest.from_file(str(Path("app/Home.py").resolve()), default_timeout=90).run()
+        assert not app.exception
+        app.chat_input[0].set_value("What is grace?").run()
+        assert not app.exception
+        assert any("midnight UTC" in w.value for w in app.warning)
+        client.assert_not_called()

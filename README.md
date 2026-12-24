@@ -10,7 +10,33 @@ license: mit
 
 # The Christian Project
 
-I built a Streamlit Q&A app to see when retrieval helps with a faith question and when it should stay quiet. The demo uses fictional material. It can find a passage about Easter and still miss that someone asked what time the service starts.
+[![CI](https://github.com/KrollBuilds/the-christian-project/actions/workflows/ci.yml/badge.svg)](https://github.com/KrollBuilds/the-christian-project/actions/workflows/ci.yml)
+
+## Why I built it
+
+At a Bible study, somebody asked a question that the pastor couldn't get to that night. Someone suggested, “just ask ChatGPT.” I understood the appeal. I also knew a general-purpose model could blend theological traditions, and I couldn't audit how it arrived at an answer or reliably restrict it to what our church body teaches. I tried a custom GPT with uploaded documents and ran into the same problem of control.
+
+I wanted a tool that started with what our pastors had actually taught. It needed to help someone ask a better question when they spoke to their pastor.
+
+## How it works
+
+I built a Streamlit retrieval-augmented generation (RAG) app around curated pastoral teaching. The private retrieval path embeds a question with MiniLM, searches FAISS for doctrine and contextual passages, and supplies those excerpts to a GPT-4o-family model (the app defaults to gpt-4o-mini). It asks the model to answer from that context and adds pastoral guidance if it is missing. If retrieval finds no context, the app declines to answer. If generation fails, it can fall back to retrieved excerpts.
+
+The original corpus is retired. This repository has a synthetic, no-key demo that quotes a stored answer or declines based on similarity. The demo makes it possible to inspect the retrieval decisions without sharing real pastoral material.
+
+## Ethical decisions
+
+I obtained written permission from WELS before ingesting their material. I treated the content as entrusted material and designed the private app to direct people back to their pastor. Grounding and prompting reduce the opportunity for unsupported claims, but they cannot guarantee doctrinal accuracy. In a synthetic test, the app found a passage about Easter when someone asked for the service time. Good retrieval and a correct answer are different problems.
+
+The current app limits accepted questions to 10 per rolling minute and 20 per rolling hour per Streamlit session by default. A shared SQLite counter allows 200 accepted questions per UTC day, including failed answers. The session limit resets in a new session, and the daily cap applies only to processes sharing the persistent file. Neither limit is a per-user authentication control or a dollar budget.
+
+## What I learned
+
+Embeddings became a pipeline I had to debug, especially when chunk boundaries lost context. Semantic similarity does not prove doctrinal accuracy. I also worked on automated data refresh through CI/CD and got the original Docker image from roughly 6 GB to under 4 GB during deployment work. Those are lessons from the retired deployment, not benchmarks for this demo.
+
+The church body ultimately didn't adopt the system. I learned that stakeholder trust and organizational change are engineering problems in their own right. I should have validated the problem and the appetite for the solution before optimizing it.
+
+**Demo screenshots pending:** a prayer question with the source expanded and a router question demonstrating refusal will be added after capture.
 
 ## Getting started
 
